@@ -1,0 +1,18 @@
+{
+  "macos": {
+    "dev.irondm.inventory.macos": ["o:apple:macos", "o:apple:mac_os_x"],
+    "com.apple.Safari": ["a:apple:safari"],
+    "com.apple.dt.Xcode": ["a:apple:xcode"],
+    "com.1password.1password": ["a:1password:1password"],
+    "com.brave.Browser": ["a:brave:brave"],
+    "com.google.Chrome": ["a:google:chrome"],
+    "com.googlecode.iterm2": ["a:iterm2:iterm2"],
+    "com.microsoft.edgemac": ["a:microsoft:edge"],
+    "com.microsoft.teams2": ["a:microsoft:teams"],
+    "io.tailscale.ipn.macsys": ["a:tailscale:tailscale"],
+    "org.m0k.transmission": ["a:transmissionbt:transmission"],
+    "org.mozilla.firefox": ["a:mozilla:firefox"],
+    "org.whispersystems.signal-desktop": ["a:signal:signal-desktop"],
+    "us.zoom.xos": ["a:zoom:zoom"]
+  }
+}

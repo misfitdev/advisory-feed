@@ -1,0 +1,33 @@
+name: Publish advisory feed
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 7 * * *'
+
+concurrency:
+  group: advisory-feed-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test rules
+        run: python3 -m unittest discover -s tests
+      - name: Build feed
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          VULNCHECK_API_KEY: ${{ secrets.VULNCHECK_API_KEY }}
+        run: python3 build.py --out dist
+      - name: Publish completed snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="snapshot-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" dist/advisories-v1.json.gz             --target "$GITHUB_SHA" --latest --title "Advisory snapshot $tag"             --notes-file RELEASE_NOTES.md
