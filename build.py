@@ -202,9 +202,17 @@ def collect(mapping, selectors, clients):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path)
+    mode.add_argument("--release-tag", type=Path,
+                      help="Print the UTC date tag from a completed snapshot")
     parser.add_argument("--products", type=Path, default=Path(__file__).with_name("products.json"))
     args = parser.parse_args()
+    if args.release_tag:
+        with gzip.open(args.release_tag, "rt", encoding="utf-8") as file:
+            generated = json.load(file)["generated_at"]
+        print(datetime.fromisoformat(generated).astimezone(timezone.utc).strftime("%Y-%m-%dT%H%M%SZ"))
+        return
     mapping, selectors = products(args.products)
     clients = [Client("nvd")]
     if os.environ.get("VULNCHECK_API_KEY"):
@@ -212,7 +220,7 @@ def main():
     data = collect(mapping, selectors, clients)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "advisories-v1.json.gz").write_bytes(gzip.compress(payload, mtime=0))
+    (args.out / "advisories.json.gz").write_bytes(gzip.compress(payload, mtime=0))
     print(f'{len(data["advisories"])} advisories, {len(data["rules"])} rules, '
           f'{len(data["products"])} bundle IDs, sources: {", ".join(data["sources"])}')
 

@@ -2,17 +2,17 @@
 
 A public macOS advisory feed for inventory tools, MDM servers, and anyone checking installed versions. Matching happens in the consumer. Building or downloading the feed requires no device inventory.
 
-[Download the latest snapshot](https://github.com/misfitdev/advisory-feed/releases/latest/download/advisories-v1.json.gz) · [Browse snapshots](https://github.com/misfitdev/advisory-feed/releases)
+[Download the latest snapshot](https://github.com/misfitdev/advisory-feed/releases/latest/download/advisories.json.gz) · [Browse snapshots](https://github.com/misfitdev/advisory-feed/releases)
 
 ## Sources
 
 The builder uses NIST NVD. When a VulnCheck Community token is configured, it also reads VulnCheck NVD++, including VulnCheck CPE enrichment. The `sources` field identifies the sources included in each snapshot. CPE product mappings are maintained in [products.json](products.json). Contributions should cite the app publisher for its bundle ID and the upstream CPE dictionary or advisory for the product identity.
 
-The scheduled GitHub Action publishes daily after all configured sources complete. A failed build leaves the latest release available. A repository maintainer can configure the optional Actions secrets `NVD_API_KEY` and `VULNCHECK_API_KEY`.
+Release tags use the snapshot UTC date and time, for example `2026-12-28T060335Z`. The download filename stays stable, while the JSON schema version tracks format changes. The scheduled GitHub Action publishes daily after all configured sources complete. A failed build leaves the latest release available. A repository maintainer can configure the optional Actions secrets `NVD_API_KEY` and `VULNCHECK_API_KEY`.
 
 ## Read the feed
 
-Download and decompress `advisories-v1.json.gz`. A snapshot is one JSON object with the following fields.
+Download and decompress `advisories.json.gz`. A snapshot is one JSON object with the following fields.
 
 | Field | Meaning |
 | --- | --- |

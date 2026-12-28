@@ -29,5 +29,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag="snapshot-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          gh release create "$tag" dist/advisories-v1.json.gz             --target "$GITHUB_SHA" --latest --title "Advisory snapshot $tag"             --notes-file RELEASE_NOTES.md
+          tag="$(python3 build.py --release-tag dist/advisories.json.gz)"
+          gh release create "$tag" dist/advisories.json.gz             --target "$GITHUB_SHA" --latest --title "Advisory snapshot $tag"             --notes-file RELEASE_NOTES.md
